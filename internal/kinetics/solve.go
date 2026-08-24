@@ -34,11 +34,12 @@ func ComputeInhibited(in model.InhibitInput) (model.InhibitResult, error) {
 	}
 	kmApp := inhibit.KmApp(in.Km, in.I, in.Ki)
 	v := inhibit.Rate(in.Vmax, in.Km, in.S, in.I, in.Ki)
+	vmaxApp := inhibit.HoldVmaxApp(in.Vmax, in.I, in.Ki)
 	return model.InhibitResult{
 		V:          v,
 		Saturation: inhibit.Saturation(in.S, in.Km, in.I, in.Ki),
 		KmApp:      kmApp,
-		VmaxApp:    inhibit.VmaxApp(in.Vmax),
+		VmaxApp:    vmaxApp,
 		S:          in.S,
 		I:          in.I,
 		Ki:         in.Ki,
