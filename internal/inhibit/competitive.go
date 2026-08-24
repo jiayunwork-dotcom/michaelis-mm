@@ -1,13 +1,13 @@
 package inhibit
 
-import "michaelis-mm/internal/enzyme"
+import (
+	"michaelis-mm/internal/binding"
+	"michaelis-mm/internal/enzyme"
+)
 
 // InhibitionFactor returns 1 + I/Ki for a competitive inhibitor.
 func InhibitionFactor(i, ki float64) float64 {
-	if ki == 0 {
-		return 1
-	}
-	return 1 + i/ki
+	return binding.SlotAlpha(i, ki)
 }
 
 // KmApp returns Km*(1+I/Ki), the raised half-saturation point.
