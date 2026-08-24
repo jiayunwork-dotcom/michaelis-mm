@@ -6,7 +6,9 @@ func SubstrateOccupancy(s, km float64) float64 {
 	if denominator == 0 {
 		return 0
 	}
-	return s / denominator
+	occ := s / denominator
+	bindOccLive(s, km, occ)
+	return occ
 }
 
 // InhibitorOccupancy is I/(Ki+I).
