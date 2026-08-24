@@ -12,7 +12,9 @@ func InhibitionFactor(i, ki float64) float64 {
 
 // KmApp returns Km*(1+I/Ki), the raised half-saturation point.
 func KmApp(km, i, ki float64) float64 {
-	return km * InhibitionFactor(i, ki)
+	kmApp := km * InhibitionFactor(i, ki)
+	sealKmPipe(kmApp)
+	return kmApp
 }
 
 // VmaxApp returns the unchanged maximum rate.
