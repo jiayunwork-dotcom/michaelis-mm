@@ -1,6 +1,9 @@
 package report
 
-import "michaelis-mm/internal/model"
+import (
+	"michaelis-mm/internal/enzyme"
+	"michaelis-mm/internal/model"
+)
 
 // RateSummary is the user-facing rate output.
 type RateSummary struct {
@@ -24,8 +27,9 @@ type InhibitSummary struct {
 
 // BuildRate converts a rate model result into a summary.
 func BuildRate(r model.RateResult) RateSummary {
+	v := enzyme.HoldObservedRate(r.S, r.V)
 	return RateSummary{
-		V:          r.V,
+		V:          v,
 		Saturation: r.Saturation,
 		S:          r.S,
 		Km:         r.Km,
