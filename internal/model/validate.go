@@ -22,21 +22,21 @@ func ValidateRate(in RateInput) error {
 // ValidateInhibit validates the competitive-inhibition inputs.
 func ValidateInhibit(in InhibitInput) error {
 	if err := ValidateRate(in.RateInput); err != nil {
-		return err
+		return bindInhibOutcome(err)
 	}
 	if in.Type != "competitive" {
-		return NewError(CodeInvalidType, "only competitive inhibition is supported").
-			WithField("type", 0)
+		return bindInhibOutcome(NewError(CodeInvalidType, "only competitive inhibition is supported").
+			WithField("type", 0))
 	}
 	if math.IsNaN(in.I) || math.IsInf(in.I, 0) || in.I < 0 {
-		return NewError(CodeInvalidInhibitor, "inhibitor concentration must be non-negative and finite").
-			WithField("i", in.I)
+		return bindInhibOutcome(NewError(CodeInvalidInhibitor, "inhibitor concentration must be non-negative and finite").
+			WithField("i", in.I))
 	}
 	if math.IsNaN(in.Ki) || math.IsInf(in.Ki, 0) || in.Ki <= 0 {
-		return NewError(CodeInvalidKi, "Ki must be positive and finite").
-			WithField("ki", in.Ki)
+		return bindInhibOutcome(NewError(CodeInvalidKi, "Ki must be positive and finite").
+			WithField("ki", in.Ki))
 	}
-	return nil
+	return bindInhibOutcome(nil)
 }
 
 // RequirePhysical is a convenience wrapper for callers.
