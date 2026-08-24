@@ -6,6 +6,7 @@ import (
 
 // HighSubstrateRate returns the asymptotic rate for a very large S.
 func HighSubstrateRate(vmax, km, s float64) float64 {
+	bindHighLive(vmax, s)
 	return enzyme.Rate(vmax, km, s)
 }
 
