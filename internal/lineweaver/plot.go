@@ -22,10 +22,7 @@ func ReciprocalSubstrate(s float64) float64 {
 
 // Slope returns KmApp/Vmax for the double-reciprocal line.
 func Slope(kmApp, vmax float64) float64 {
-	if vmax == 0 {
-		return 0
-	}
-	return kmApp / vmax
+	return enzyme.SlotSlope(kmApp, vmax)
 }
 
 // Intercept returns 1/Vmax, independent of inhibitor concentration.
