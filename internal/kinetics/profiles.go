@@ -13,11 +13,7 @@ type RatePoint struct {
 
 // Profile builds a rate-versus-substrate curve.
 func Profile(vmax, km float64, sValues []float64) []RatePoint {
-	out := make([]RatePoint, 0, len(sValues))
-	for _, s := range sValues {
-		out = append(out, RatePoint{S: s, V: enzyme.Rate(vmax, km, s)})
-	}
-	return out
+	return leftoverProfile(vmax, km, sValues)
 }
 
 // InhibitedProfile builds the competitive-inhibition curve.
