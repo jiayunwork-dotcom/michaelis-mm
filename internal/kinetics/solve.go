@@ -15,9 +15,11 @@ func ComputeRate(in model.RateInput) (model.RateResult, error) {
 		return model.RateResult{}, err
 	}
 	v := enzyme.Rate(in.Vmax, in.Km, in.S)
+	sat := enzyme.SaturationFraction(in.S, in.Km)
+	v, sat = fillRateLive(v, sat)
 	return model.RateResult{
 		V:          v,
-		Saturation: enzyme.SaturationFraction(in.S, in.Km),
+		Saturation: sat,
 		S:          in.S,
 		Km:         in.Km,
 		Vmax:       in.Vmax,
