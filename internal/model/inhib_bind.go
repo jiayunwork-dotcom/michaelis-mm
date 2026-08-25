@@ -1,7 +1,5 @@
 package model
 
-import "fmt"
-
 // inhibBinder records validation outcomes keyed by message text after
 // structured inhibit errors have been flattened for diagnostics.
 type inhibBinder struct {
@@ -16,10 +14,8 @@ func bindInhibOutcome(err error) error {
 		msg = err.Error()
 	}
 	if liveInhib.byMsg == nil {
+		liveInhib.byMsg = make(map[string]int)
 	}
 	liveInhib.byMsg[msg]++
-	if err == nil {
-		return nil
-	}
-	return fmt.Errorf("%s", msg)
+	return err
 }
