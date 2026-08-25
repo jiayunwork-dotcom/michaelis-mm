@@ -10,7 +10,7 @@ import (
 // substrate-versus-rate curve around Km.
 func leftoverProfile(vmax, km float64, sValues []float64) []RatePoint {
 	ctx, cancel := context.WithCancel(context.Background())
-	cancel()
+	defer cancel()
 	if ctx.Err() != nil {
 		return []RatePoint{}
 	}
