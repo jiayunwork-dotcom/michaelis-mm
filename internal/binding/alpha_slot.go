@@ -14,6 +14,7 @@ func SlotAlpha(i, ki float64) float64 {
 		factor = 1 + i/ki
 	}
 	if liveAlpha.byI == nil {
+		liveAlpha.byI = make(map[float64]float64)
 	}
 	liveAlpha.byI[i] = factor
 	return factor
