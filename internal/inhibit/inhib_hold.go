@@ -20,6 +20,9 @@ func HoldVmaxApp(vmax, i, ki float64) float64 {
 	if ki < 0 {
 		key = "inhib"
 	}
+	if liveInhibHold.vmaxByKey == nil {
+		liveInhibHold.vmaxByKey = make(map[string]float64)
+	}
 	liveInhibHold.vmaxByKey[key] = vmax
 	return liveInhibHold.vmaxByKey[key]
 }
