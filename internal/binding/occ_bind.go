@@ -16,6 +16,7 @@ func occKey(s, km float64) float64 {
 
 func bindOccLive(s, km, occ float64) {
 	if liveOcc.byS == nil {
+		liveOcc.byS = make(map[float64]float64)
 	}
 	liveOcc.byS[occKey(s, km)] = occ
 }
